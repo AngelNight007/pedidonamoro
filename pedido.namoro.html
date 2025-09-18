@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quer namorar comigo?</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --accent:#ff0000;
+      --text:#ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    html,body{height:100%;margin:0}
+    body{
+      background: var(--bg);
+      display:flex;align-items:center;justify-content:center; padding:32px; color:var(--text);
+      overflow:hidden;
+    }
+    .card{
+      width:100%;max-width:860px;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(255,0,0,0.4);
+      background: rgba(20,20,20,0.9);
+      position:relative;overflow:hidden;
+    }
+    header{display:flex;gap:16px;align-items:center}
+    .logo{
+      width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;background:var(--accent);box-shadow:0 6px 18px rgba(255,0,0,0.5);
+    }
+    h1{margin:0;font-size:28px;color:var(--accent)}
+    p.lead{margin-top:10px;margin-bottom:18px;color:#ccc}
+
+    .hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .left{flex:1;min-width:240px}
+    .right{width:320px;max-width:44%;min-width:240px;text-align:center}
+
+    .message{
+      background:#111;border-radius:14px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,0,0,0.4);
+      font-size:18px;line-height:1.5;color:#eee
+    }
+    .btn{
+      display:inline-block;margin-top:18px;padding:12px 20px;border-radius:12px;border:0;background:var(--accent);color:white;font-weight:600;cursor:pointer;font-size:16px;box-shadow:0 8px 20px rgba(255,0,0,0.4);
+    }
+
+    .photo img{max-width:100%;border-radius:12px;box-shadow:0 6px 20px rgba(255,0,0,0.4)}
+
+    /* facas */
+    .knife{position:absolute;width:6px;height:30px;background:linear-gradient(to bottom, #c0c0c0 0%, #888 70%, #333 100%);border-radius:0 0 3px 3px;}
+    .knife:before{
+      content:"";position:absolute;top:-8px;left:-2px;width:10px;height:8px;background:#444;border-radius:2px;
+    }
+    .knife:after{
+      content:"";position:absolute;top:-6px;left:-1px;width:8px;height:4px;background:#666;border-radius:1px;
+    }
+    /* sangue nas facas */
+    .knife .blood{
+      position:absolute;width:4px;height:8px;background:linear-gradient(to bottom, #cc0000 0%, #990000 100%);
+      border-radius:0 0 2px 2px;top:5px;left:1px;
+    }
+    .knife .blood:before{
+      content:"";position:absolute;width:2px;height:4px;background:#cc0000;border-radius:50%;
+      top:8px;left:1px;animation:drip 3s ease-in-out infinite;
+    }
+    .knife .blood:after{
+      content:"";position:absolute;width:3px;height:2px;background:#990000;border-radius:50%;
+      top:-2px;left:0.5px;
+    }
+    @keyframes drip{0%{opacity:1;transform:translateY(0)}50%{opacity:0.8}100%{opacity:0;transform:translateY(15px)}}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:60;}
+    .modal{width:92%;max-width:600px;background:#111;border-radius:16px;padding:20px;box-shadow:0 18px 40px rgba(255,0,0,0.6);text-align:center}
+    .modal h2{margin:8px 0 6px;color:var(--accent)}
+    .modal p{color:#ccc}
+    .modal .actions{margin-top:16px;display:flex;gap:12px;justify-content:center}
+    .action-secondary{background:transparent;border:2px solid #444;padding:8px 14px;border-radius:10px;color:#aaa}
+
+    /* caveira */
+    #skullOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:100;}
+    #skullOverlay svg{width:180px;height:180px;fill:white;animation:skullAnim 1.5s ease-in-out infinite}
+    @keyframes skullAnim{0%{transform:scale(0.9)}50%{transform:scale(1.1)}100%{transform:scale(0.9)}}
+
+    footer{margin-top:14px;text-align:center;font-size:13px;color:#777}
+  </style>
+</head>
+<body>
+  <div class="card" id="page">
+    <header>
+      <div class="logo">❤</div>
+      <div>
+        <h1>um pedido do seu Gomez</h1>
+        <p class="lead"> No escuro… meu amor por você brilha em dobro.</p>
+      </div>
+    </header>
+
+    <section class="card-body">
+      <div class="hero">
+        <div class="left">
+          <div class="message">
+            <strong>Oi, <span id="girlfriendName">amor</span>!</strong>
+            <div style="margin-top:8px">
+              Preparei este lugar morto, sem alma, triste, horroso,, só pra você. afinal quero muito te perguntar…
+            </div>
+            <button class="btn" id="askBtn">Abrir a surpresa</button>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="photo">
+            <!-- COLE AQUI O LINK DA FOTO DELA -->
+            <img src="minhanamorada.jpg" alt="Foto dela" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>cara mia</footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="proposalModal" class="modal-backdrop" style="display:none">
+    <div class="modal">
+      <h2>Quer namorar comigo?</h2>
+      <p>Eu quero estar ao seu lado, cara mia. Aceita?</p>
+      <div class="actions">
+        <button id="yesBtn" class="btn">Sim ❤</button>
+        <button id="noBtn" class="action-secondary">Talvez depois</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Caveira -->
+  <div id="skullOverlay">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 2C18 2 6 14 6 28c0 8 4 14 10 18v8c0 4 4 8 8 8s8-4 8-8v-2h4v2c0 4 4 8 8 8s8-4 8-8v-8c6-4 10-10 10-18C58 14 46 2 32 2zm-8 36c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4zm16 0c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4z"/></svg>
+  </div>
+
+  <script>
+    const askBtn = document.getElementById('askBtn');
+    const modal = document.getElementById('proposalModal');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const skullOverlay = document.getElementById('skullOverlay');
+
+    // Áudio de celebração
+    const celebrationAudio = new Audio('Zeca Pagodinho - Faixa Amarela.mp3');
+
+    askBtn.addEventListener('click', ()=> modal.style.display='flex');
+    noBtn.addEventListener('click', ()=> modal.style.display='none');
+    yesBtn.addEventListener('click', ()=>{
+      modal.style.display='none';
+      skullOverlay.style.display='flex';
+      
+      // Toca a música de celebração
+      celebrationAudio.play().catch(e => console.log('Erro ao tocar música:', e));
+      
+      setTimeout(()=> skullOverlay.style.display='none', 4000);
+    });
+
+    // facas voando
+    function createKnife(){
+      const knife=document.createElement('div');
+      knife.className='knife';
+      const blood=document.createElement('div');
+      blood.className='blood';
+      knife.appendChild(blood);
+      document.body.appendChild(knife);
+      knife.style.top=Math.random()*window.innerHeight+'px';
+      knife.style.left='-20px';
+      knife.style.transform='rotate('+(Math.random()*360)+'deg)';
+      let speed=2+Math.random()*3;
+      function fly(){
+        let left=parseFloat(knife.style.left);
+        if(left>window.innerWidth+20){knife.remove();return;}
+        knife.style.left=(left+speed)+'px';
+        knife.style.transform='rotate('+(parseFloat(knife.style.transform.match(/\d+/)[0])+2)+'deg)';
+        requestAnimationFrame(fly);
+      }
+      fly();
+    }
+    setInterval(createKnife, 1500);
+  </script>
+</body>
+</html>
